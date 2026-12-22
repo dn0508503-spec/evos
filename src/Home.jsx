@@ -350,11 +350,7 @@ export default function Home() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.35 }}
           >
-            <img
-              src="src/atom-shop.jpg"
-              alt="Atom Shop — Star & NFT Shop"
-              className="atom-flyer-img"
-            />
+           
             <div>
               <span className="atom-flyer-badge">
                 <Star size={13} fill="currentColor" /> {atomCopy.badge}
