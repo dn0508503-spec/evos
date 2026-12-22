@@ -12,7 +12,6 @@ import {
   Tag,
   Smartphone,
   Star,
-  X,
 } from 'lucide-react';
 import { useApp } from './Context.jsx';
 import { BANNERS, formatPrice } from './data.js';
@@ -82,7 +81,6 @@ function ProductCard({ product }) {
 export default function Home() {
   const { lang, t, getText, categories, products } = useApp();
   const [bannerIndex, setBannerIndex] = useState(0);
-  const [showAtomAd, setShowAtomAd] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -90,19 +88,6 @@ export default function Home() {
     }, 5500);
     return () => clearInterval(timer);
   }, []);
-
-  useEffect(() => {
-    const seen = sessionStorage.getItem('atom_shop_ad_seen');
-    if (!seen) {
-      const adTimer = setTimeout(() => setShowAtomAd(true), 900);
-      return () => clearTimeout(adTimer);
-    }
-  }, []);
-
-  const closeAtomAd = () => {
-    setShowAtomAd(false);
-    sessionStorage.setItem('atom_shop_ad_seen', '1');
-  };
 
   const atomCopy =
     {
@@ -388,62 +373,6 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-
-      {/* Atom Shop Entry Popup Flyer */}
-      <AnimatePresence>
-        {showAtomAd && (
-          <motion.div
-            className="modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeAtomAd}
-          >
-            <motion.div
-              className="atom-modal-card"
-              initial={{ opacity: 0, scale: 0.88, y: 24 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 16 }}
-              transition={{ type: 'spring', damping: 24, stiffness: 280 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                className="atom-modal-close"
-                onClick={closeAtomAd}
-                aria-label="Close"
-              >
-                <X size={18} />
-              </button>
-
-              <img
-                src="/images/atom-shop.jpg"
-                alt="Atom Shop"
-                className="atom-modal-img"
-              />
-              <span className="atom-flyer-badge">
-                <Star size={13} fill="currentColor" /> {atomCopy.badge}
-              </span>
-              <h2 style={{ fontSize: '1.55rem', fontWeight: 900, marginBottom: 10 }}>
-                {atomCopy.title}
-              </h2>
-              <p style={{ color: 'rgba(255,255,255,0.86)', fontSize: '0.94rem', marginBottom: 22 }}>
-                {atomCopy.desc}
-              </p>
-              <a
-                href="https://t.me/"
-                target="_blank"
-                rel="noreferrer"
-                className="atom-flyer-btn"
-                style={{ width: '100%' }}
-                onClick={closeAtomAd}
-              >
-                {atomCopy.cta} <ArrowRight size={17} />
-              </a>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }
