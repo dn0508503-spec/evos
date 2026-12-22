@@ -2010,11 +2010,10 @@ img {
 /* ============================================================
    ATOM SHOP — Star & NFT Promo Flyer + Entry Popup
    ============================================================ */
-
 .atom-flyer {
   position: relative;
   display: grid;
-  grid-template-columns: 160px 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 28px;
   padding: 30px 36px;
@@ -2036,15 +2035,6 @@ img {
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 212, 59, 0.28) 0%, transparent 70%);
   pointer-events: none;
-}
-
-.atom-flyer-img {
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  border-radius: 24px;
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
 .atom-flyer-badge {
@@ -2098,6 +2088,7 @@ img {
   transform: translateY(-2px);
   box-shadow: 0 12px 26px rgba(255, 196, 0, 0.45);
 }
+
 
 /* Entry Popup Modal */
 .atom-modal-card {
