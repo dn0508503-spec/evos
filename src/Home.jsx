@@ -351,7 +351,7 @@ export default function Home() {
             transition={{ duration: 0.35 }}
           >
             <img
-              src="src/atom-shop.jpg"
+              src="https://lh3.google.com/gg/AATV_T7dIckhI36W8bVt_Z5NDW4OxXLdRnKv4aM0M6k2pG7SciXGwEowCdB0tOCHMvrX3JbaDSVGI7M5E1wqmwG92j4prWKcqa6XYi1CEv4-T4rExZgpzSmJltLxIAWXSa6fPNW4bQA3jLVdx2AZUF_b6h6pmnANsAVxL2DrxKfyqrS5X8vYDCxPHyyaITXlKK8Rof5BgD3wMcnc8PgGjNx-LhXXicS78JOtzsUvQ0nt63S7_0-tAUDwYOVsRTUvGmjNb5ZH699XW4JZNdWvDH2TF8OY4SwjoLRx7EcU-veN3CVVHD_oWGIo3L7p7YwsmY8jfCA5MciOlureQTtIzsz4De74=s1024-rw"
               alt="Atom Shop — Star & NFT Shop"
               className="atom-flyer-img"
             />
